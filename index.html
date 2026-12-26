@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofi ♥ Lau — 2026 (Novela Visual)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- PORTADA -->
+    <section id="title-screen" class="screen active" style="background-image: url('assets/portada.png');">
+      <div class="title-overlay">
+        <nav class="menu-stack" aria-label="Menú principal">
+          <button id="btn-continue" class="wood-btn" type="button">▶ Continuar</button>
+          <button id="btn-new" class="wood-btn" type="button">📖 Nueva partida</button>
+          <button id="btn-chapters" class="wood-btn" type="button">🗓 Meses</button>
+          <button id="btn-settings" class="wood-btn" type="button">⚙ Velocidad</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ESCENA VN -->
+    <section id="vn-screen" class="screen">
+      <div id="scene-layer" class="scene-layer"></div>
+      <div class="scene-vignette"></div>
+
+      <header class="hud">
+        <span id="date-badge" class="wood-tag">ENERO 2026</span>
+        <div class="hud-actions">
+          <button id="hud-chapters" class="mini-btn" type="button">Meses</button>
+          <button id="hud-menu" class="mini-btn" type="button">Menú</button>
+        </div>
+      </header>
+
+      <!-- PROPS / OBJETOS ANIMADOS -->
+      <div id="prop-layer" class="prop-layer"></div>
+
+      <!-- SPRITES -->
+      <div class="stage">
+        <div id="sprite-lau" class="sprite-slot" aria-label="Lau"></div>
+        <div id="sprite-sofi" class="sprite-slot" aria-label="Sofi"></div>
+      </div>
+
+      <!-- PENSAMIENTO -->
+      <div id="thought-bubble" class="thought-bubble hidden"></div>
+
+      <!-- DIÁLOGO -->
+      <div id="dialogue-box" class="dialogue-box" role="button" tabindex="0">
+        <div id="speaker-name" class="speaker-name">Lau</div>
+        <p id="dialogue-text" class="dialogue-text"></p>
+        <span class="next-hint">▼ clic / espacio</span>
+      </div>
+    </section>
+
+    <!-- MODAL MESES -->
+    <div id="modal-chapters" class="modal hidden">
+      <div class="wood-panel">
+        <div class="panel-header">
+          <h2>Saltar a un mes</h2>
+          <button class="close-btn" data-close="modal-chapters" type="button">✕</button>
+        </div>
+        <div id="chapter-list" class="chapter-list"></div>
+      </div>
+    </div>
+
+    <!-- MODAL VELOCIDAD -->
+    <div id="modal-settings" class="modal hidden">
+      <div class="wood-panel narrow">
+        <div class="panel-header">
+          <h2>Configuración</h2>
+          <button class="close-btn" data-close="modal-settings" type="button">✕</button>
+        </div>
+        <label class="setting-row">
+          <span>Velocidad de texto</span>
+          <select id="speed-select">
+            <option value="42">Tranquila</option>
+            <option value="22" selected>Normal</option>
+            <option value="9">Rápida</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
